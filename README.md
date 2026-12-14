@@ -79,3 +79,19 @@ Ideal for the marketing and customer success teams to understand where and to wh
 - **Python (Pandas, Matplotlib, Seaborn)** – For data cleaning, preprocessing, and visualization  
 - **Power BI** – For building interactive, dynamic dashboards  
 
+
+
+---
+
+## How to run
+
+The raw Superstore export is not committed here (it is a Kaggle dataset, not mine to redistribute). Get it here:
+
+https://www.kaggle.com/datasets/vivek468/superstore-dataset-final
+
+Save the CSV as `Superstore Sales Dataset.csv` in this folder, then:
+
+1. `Superstore Sales Project.ipynb` reads that file, fills the missing postal codes and writes `Superstore_Cleaned.csv`.
+2. `load_superstore.sql` loads the raw CSV into MySQL as `Superstore_Cleaned`, with the two date columns converted to real DATE types (run with `--local-infile=1`).
+3. `superstore analysis.sql` holds the business queries against that table.
+4. `dashboard final project.pbix` is the Power BI report built on the cleaned data.
